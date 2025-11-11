@@ -1,8 +1,24 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --color-green: #2C5F2D;
+    --color-gold: #B8860B;
+    --color-beige: #F5F5DC;
+  }
+
+@layer utilities {
+  .bg-beige-50 {
+    background-color: #FEFEF8;
+  }
+  .border-gold-500 {
+    border-color: #B8860B;
+  }
+  .text-gold-600 {
+    color: #996515;
+  }
 }
 
 @theme inline {
