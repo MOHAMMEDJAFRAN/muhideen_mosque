@@ -127,7 +127,7 @@ export default function PrayerTimesModern() {
           {/* Header Section */}
           <div className="text-center py-6 md:py-8 px-4 text-white border-b border-white/20">
             <h1 className="text-2xl md:text-3xl font-bold mb-2 animate-fade-in">
-              Mohideen Jummah Masjid
+              Grand Jummah Mosque - Sainthamaruthu
             </h1>
 
             {/* Current Time */}

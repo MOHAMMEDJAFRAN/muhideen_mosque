@@ -3,9 +3,9 @@ import Navbar from "./src/components/navbar";
 import type { ReactNode } from "react";
 
 export const metadata = {
-  title: "Kirulapone Jummah Masjid",
+  title: "Sainthamaruthu Grand Jummah Mosque",
   description:
-    "Official website of Kirulapone Jummah Masjid – built with Next.js and Tailwind CSS",
+    "Official website of Sainthamaruthu Grand Jummah Mosque – built with Next.js and Tailwind CSS",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

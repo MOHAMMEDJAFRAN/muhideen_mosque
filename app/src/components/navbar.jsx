@@ -202,10 +202,10 @@ export default function Navbar() {
               </div>
               <div className="flex flex-col">
                 <h1 className="text-base md:text-lg font-bold text-green-800 leading-tight">
-                  Muhideen Mosque
+                  Grand Jummah Mosque
                 </h1>
-                <p className="text-xs text-gold-600 font-medium hidden sm:block">
-                  Serving Community Since 1985
+                <p className="text-xs text-gold-600 font-medium sm:block">
+                  Sainthamaruthu
                 </p>
               </div>
             </Link>
@@ -219,7 +219,7 @@ export default function Navbar() {
                     className={`flex items-center px-3 py-3  transition-all duration-200 text-sm relative ${
                       isActiveLink(link.href)
                         ? "text-green-700 font-bold"
-                        : "text-gray-700 hover:text-green-700"
+                        : "text-black hover:text-green-700"
                     }`}
                   >
                     {link.name}
