@@ -10,7 +10,7 @@ export default function Home() {
   const youtubeLiveUrl = "https://youtu.be/P6Gwbn7n-1E?si=JHJohf_iSO4xKA-x"; // ← Replace with your actual YouTube live URL
   
   // Extract video ID from URL
-  const getVideoIdFromUrl = (url) => {
+  const getVideoIdFromUrl = (url: string) => {
     if (!url) return null;
     
     const patterns = [
