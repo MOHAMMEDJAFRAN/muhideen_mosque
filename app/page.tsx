@@ -4,6 +4,7 @@ import PrayerTimesModern from "./src/components/PrayerTimesModern";
 import AboutSection from "./src/components/About";
 import Footer from "./src/components/Footer";
 import ProjectsSection from "./src/components/Projects";
+import QuickDonation from "./src/components/QuickDonation";
 
 export default function Home() {
   // PASTE YOUR YOUTUBE LIVE URL HERE
@@ -111,70 +112,8 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Side - Modern Quick Donation Section */}
-            <div className="relative">
-              <div className="text-white space-y-6 lg:space-y-8 p-6 lg:p-8 rounded-3xl bg-white/5 backdrop-blur-sm border border-white/20 shadow-2xl from-slate-900/90 to-purple-900/80 transform hover:scale-[1.02] transition-transform duration-500">
-                <div className="text-center mb-6">
-                  <h2 className="text-xl md:text-2xl font-bold text-white mb-3">
-                    Quick Donation
-                  </h2>
-                  <p className="text-emerald-300 font-semibold text-sm">
-                    Support Our Mission
-                  </p>
-                  <div className="w-16 h-1 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full mx-auto mt-2"></div>
-                </div>
-
-                {/* Donation Amount Options */}
-                <div className="grid grid-cols-3 gap-3 mb-6">
-                  {[50, 100, 500, 1000, 2500, 5000].map((amount) => (
-                    <button
-                      key={amount}
-                      className="group relative bg-white/10 hover:bg-white/20 text-white px-2 py-2 rounded-full font-semibold text-base transition-all duration-300 transform hover:scale-105 border border-white/20 hover:border-emerald-400/50 backdrop-blur-sm"
-                    >
-                      <span className="relative z-10">Rs. {amount}</span>
-                      <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Custom Amount Input */}
-                <div className="mb-6 relative">
-                  <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-emerald-300 font-semibold z-10">
-                    Rs.
-                  </div>
-                  <input
-                    type="number"
-                    placeholder="Enter Custom Amount"
-                    className="w-full bg-white/10 border border-white/20 text-white placeholder-emerald-200/60 px-14 py-4 rounded-xl focus:outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/20 text-md backdrop-blur-sm"
-                  />
-                </div>
-
-                {/* Donate Button */}
-                <button className="w-full group relative bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white px-6 py-4 rounded-xl font-semibold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-emerald-500/30 overflow-hidden mb-4">
-                  <span className="relative z-10 flex items-center justify-center gap-3">
-                    Donate Now
-                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                  </span>
-                  <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
-                </button>
-
-                {/* Secure Payment Note */}
-                <div className="text-center">
-                  <div className="flex items-center justify-center gap-2 text-emerald-200/80 text-sm">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-                    </svg>
-                    <span>100% Secure Payment • Zakat & Sadaqah Accepted</span>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-8 h-8 bg-emerald-400 rounded-full blur-sm opacity-70"></div>
-              <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-400 rounded-full blur-sm opacity-70"></div>
-            </div>
+            {/* Right Side - Quick Donation Component */}
+            <QuickDonation />
           </div>
         </div>
       </section>
@@ -284,7 +223,7 @@ export default function Home() {
                     href={youtubeLiveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center bg-red-700 mr-30 md:mr-5 lg:mr-5 gap-2 text-white hover:text-white font-semibold transition-colors duration-300 group border border-red-200 hover:border-red-300 px-4 py-2 rounded-lg"
+                    className="inline-flex text-sm md:text-md items-center bg-red-700 mr-30 md:mr-5 lg:mr-5 gap-2 text-white hover:text-white font-semibold transition-colors duration-300 group border border-red-200 hover:border-red-300 px-4 py-2 rounded-lg"
                   >
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2.5 3.5A1.5 1.5 0 014 2h12a1.5 1.5 0 011.5 1.5v13a1.5 1.5 0 01-1.5 1.5H4A1.5 1.5 0 012.5 16.5v-13zM4 4a.5.5 0 00-.5.5v13a.5.5 0 00.5.5h12a.5.5 0 00.5-.5v-13A.5.5 0 0016 4H4z" />

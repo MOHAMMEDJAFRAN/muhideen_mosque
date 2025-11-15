@@ -373,10 +373,10 @@ export default function ProjectDetails() {
                       <p className="mb-4 opacity-90">Your contribution will help us complete this important project and serve our community better.</p>
                       
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-                        {[1000, 2500, 5000, 10000].map((amount) => (
+                        {[500, 1000, 2500, 5000].map((amount) => (
                           <button
                             key={amount}
-                            className="bg-white/20 hover:bg-white/30 text-white py-3 rounded-lg font-semibold transition-colors duration-200"
+                            className="bg-white/20 hover:bg-white/30 text-white py-3 rounded-full font-semibold transition-colors duration-200"
                           >
                             Rs. {amount}
                           </button>
@@ -391,7 +391,7 @@ export default function ProjectDetails() {
                             <input
                               type="number"
                               placeholder="Enter amount"
-                              className="w-full pl-10 pr-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-white/50"
+                              className="w-full pl-10 pr-4 py-3 rounded-lg text-gray-700 outline-2 focus:outline-none focus:ring-2 focus:ring-white/50"
                             />
                           </div>
                         </div>
@@ -469,19 +469,59 @@ export default function ProjectDetails() {
               </div>
             </div>
 
-            {/* Share Card */}
+            {/* Share Card - Compact Version */}
             <div className="bg-white rounded-2xl shadow-sm border p-6">
               <h3 className="font-semibold text-gray-900 mb-4">Share This Project</h3>
               <div className="flex space-x-3">
-                {['Facebook', 'Twitter', 'WhatsApp', 'Email'].map((platform) => (
+                {[
+                  { 
+                    name: 'Facebook', 
+                    icon: (
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M20 10C20 4.477 15.523 0 10 0S0 4.477 0 10c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V10h2.54V7.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V10h2.773l-.443 2.89h-2.33v6.988C16.343 19.128 20 14.991 20 10z" clipRule="evenodd" />
+                      </svg>
+                    ),
+                    color: 'hover:bg-blue-500 text-blue-600 hover:text-white'
+                  },
+                  { 
+                    name: 'Twitter', 
+                    icon: (
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M6.29 18.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0020 3.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.073 4.073 0 01.8 7.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 010 16.407a11.616 11.616 0 006.29 1.84" />
+                      </svg>
+                    ),
+                    color: 'hover:bg-blue-400 text-blue-400 hover:text-white'
+                  },
+                  { 
+                    name: 'WhatsApp', 
+                    icon: (
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 0C4.477 0 0 4.477 0 10c0 1.799.473 3.488 1.3 4.938L0 20l5.062-1.3A9.949 9.949 0 0010 20c5.523 0 10-4.477 10-10S15.523 0 10 0zm.997 15.056a5.056 5.056 0 110-10.112 5.056 5.056 0 010 10.112z" clipRule="evenodd" />
+                      </svg>
+                    ),
+                    color: 'hover:bg-green-500 text-green-600 hover:text-white'
+                  },
+                  { 
+                    name: 'Email', 
+                    icon: (
+                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                      </svg>
+                    ),
+                    color: 'hover:bg-red-500 text-red-600 hover:text-white'
+                  }
+                ].map((platform) => (
                   <button
-                    key={platform}
-                    className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
+                    key={platform.name}
+                    className={`flex-1 flex items-center justify-center gap-2 bg-gray-100 ${platform.color} py-3 rounded-lg text-sm font-medium transition-all duration-200 hover:shadow-md transform hover:scale-105`}
+                    title={`Share on ${platform.name}`}
                   >
-                    {platform}
+                    {platform.icon}
                   </button>
                 ))}
               </div>
+            
             </div>
           </div>
         </div>
