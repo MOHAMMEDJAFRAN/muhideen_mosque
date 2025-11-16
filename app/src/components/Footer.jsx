@@ -115,7 +115,7 @@ export default function Footer() {
                 <span>Fajr:</span>
                 <span className="font-semibold">5:45 AM</span>
               </div>
-              <div className="flex justify-between items-center py-1 border-b border-white/10">
+              {/* <div className="flex justify-between items-center py-1 border-b border-white/10">
                 <span>Dhuhr:</span>
                 <span className="font-semibold">12:15 PM</span>
               </div>
@@ -130,7 +130,7 @@ export default function Footer() {
               <div className="flex justify-between items-center py-1 border-b border-white/10">
                 <span>Isha:</span>
                 <span className="font-semibold">7:45 PM</span>
-              </div>
+              </div> */}
               <div className="flex justify-between items-center py-1 border-b border-white/10">
                 <span className="text-emerald-300">Jummah:</span>
                 <span className="font-semibold text-emerald-300">1:00 PM</span>

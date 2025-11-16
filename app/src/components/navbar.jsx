@@ -154,7 +154,7 @@ export default function Navbar() {
                   <Calendar size={14} />
                   <span>{getCurrentDate()}</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 mt-1 md:mt-0">
                   <Clock size={14} />
                   <span>{currentTime}</span>
                 </div>

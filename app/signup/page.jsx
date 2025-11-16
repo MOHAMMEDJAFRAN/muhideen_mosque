@@ -315,7 +315,7 @@ export default function SignUpPage() {
                   <button
                     type="button"
                     onClick={() => setShowCountryDropdown(!showCountryDropdown)}
-                    className="flex items-center gap-2 px-3 py-3 border border-emerald-200 rounded-full bg-white text-gray-700 text-sm min-w-20"
+                    className="flex items-center text-gray-500 gap-2 px-3 py-3 border border-emerald-200 rounded-full bg-white focus:outline-none focus:ring-0 focus:border-emerald-500 text-sm min-w-20"
                   >
                     <span>{selectedCountry.flag}</span>
                     <span>{selectedCountry.code}</span>
@@ -332,8 +332,8 @@ export default function SignUpPage() {
                           className="w-full px-3 py-2 text-left text-gray-500 hover:bg-emerald-50 flex items-center gap-3 text-sm"
                         >
                           {/* <span className="text-sm text-gray-600 ">{country.flag}</span> */}
-                          <span className="flex-1 text-gray-600 text-sm">{country.country}</span>
-                          <span className="text-gray-600 text-sm">{country.code}</span>
+                          <span className="flex-1 text-gray-500 text-sm">{country.country}</span>
+                          <span className="text-gray-500 text-sm">{country.code}</span>
                         </button>
                       ))}
                     </div>

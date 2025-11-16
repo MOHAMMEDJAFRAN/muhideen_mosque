@@ -110,7 +110,7 @@ export default function AboutSection() {
           {/* Navigation Buttons */}
           <button
             onClick={prevSlide}
-            className="absolute left-0 md:-left-12 z-20 bg-white/20 hover:bg-white/40 text-white p-2 md:p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
+            className="absolute left-5 md:-left-12 z-20 bg-white/20 hover:bg-white/40 text-white p-2 md:p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
           >
             <ChevronLeft size={20} className="md:w-6 md:h-6" />
           </button>
@@ -171,7 +171,7 @@ export default function AboutSection() {
 
           <button
             onClick={nextSlide}
-            className="absolute right-0 md:-right-12 z-20 bg-white/20 hover:bg-white/40 text-white p-2 md:p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
+            className="absolute right-5 md:-right-12 z-20 bg-white/20 hover:bg-white/40 text-white p-2 md:p-3 rounded-full transition-all duration-300 backdrop-blur-sm"
           >
             <ChevronRight size={20} className="md:w-6 md:h-6" />
           </button>

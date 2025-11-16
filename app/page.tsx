@@ -223,7 +223,7 @@ export default function Home() {
                     href={youtubeLiveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex text-sm md:text-md items-center bg-red-700 mr-30 md:mr-5 lg:mr-5 gap-2 text-white hover:text-white font-semibold transition-colors duration-300 group border border-red-200 hover:border-red-300 px-4 py-2 rounded-lg"
+                    className="inline-flex text-sm md:text-md items-center bg-red-700 gap-2 text-white hover:text-white font-semibold transition-colors duration-300 group border border-red-200 hover:border-red-300 px-4 py-2 rounded-lg"
                   >
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M2.5 3.5A1.5 1.5 0 014 2h12a1.5 1.5 0 011.5 1.5v13a1.5 1.5 0 01-1.5 1.5H4A1.5 1.5 0 012.5 16.5v-13zM4 4a.5.5 0 00-.5.5v13a.5.5 0 00.5.5h12a.5.5 0 00.5-.5v-13A.5.5 0 0016 4H4z" />
