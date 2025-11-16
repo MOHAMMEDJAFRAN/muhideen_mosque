@@ -150,7 +150,7 @@ export default function Navbar() {
             <div className="flex flex-rows justify-between text-xs md:text-sm">
               {/* Left - Date and Time */}
               <div className="flex md:items-center items-start gap-4">
-                <div className="flex items-center gap-2">
+                <div className="hidden flex items-center gap-2">
                   <Calendar size={14} />
                   <span>{getCurrentDate()}</span>
                 </div>
@@ -196,7 +196,7 @@ export default function Navbar() {
                 <img
                   src="/logo.png"
                   alt="Mohideen Jummah Mosque"
-                  className="w-10 h-10 md:w-13 md:h-13 transition-transform group-hover:scale-105"
+                  className="w-10 h-10 md:w-12 md:h-12 transition-transform group-hover:scale-105"
                 />
                 <div className="absolute inset-0 border-2 border-gold-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
               </div>

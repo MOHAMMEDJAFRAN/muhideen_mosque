@@ -96,7 +96,7 @@ export default function AboutSection() {
         </div>
 
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-          About Our Masjid
+          What We Do
         </h2>
         <p className="text-gray-300 text-lg max-w-4xl mx-auto mb-8 leading-relaxed px-4">
           Sainthamaruthu Grand Jummah Mosque has been serving the local community for decades,
