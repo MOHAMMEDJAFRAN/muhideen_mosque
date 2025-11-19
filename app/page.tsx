@@ -1,10 +1,12 @@
+'use client'
+
 import Image from "next/image";
 import Link from "next/link";
 import PrayerTimesModern from "./src/components/PrayerTimesModern";
 import AboutSection from "./src/components/About";
 import Footer from "./src/components/Footer";
 import ProjectsSection from "./src/components/Projects";
-import QuickDonation from "./src/components/QuickDonation";
+import { useState } from "react";
 
 export default function Home() {
   // PASTE YOUR YOUTUBE LIVE URL HERE
@@ -39,6 +41,48 @@ export default function Home() {
     isLive: !!youtubeVideoId // Automatically detect if we have a valid video ID
   };
 
+  // State for language selection and full view
+  const [language, setLanguage] = useState<'english' | 'tamil'>('english');
+  const [isFullView, setIsFullView] = useState(false);
+
+  // Mosque history and knowledge content using the original content
+  const mosqueHistory = {
+    english: {
+      title: "History of Mosque",
+      content: [
+        "The Grand Jummah Mosque in Sainthamarthu • Maligaikadu stands as a testament to the rich Islamic heritage and community spirit that has flourished in this region for generations. Established over a century ago, our mosque has been a beacon of faith, knowledge, and unity for the Muslim community.",
+        
+        "From its humble beginnings as a small prayer space, the mosque has evolved into a grand institution that serves not only as a place of worship but also as an educational and community center. The current magnificent structure was completed in 1985 through the collective efforts and donations of our devoted community members.",
+        
+        "Throughout its history, the Grand Jummah Mosque has been blessed with learned scholars and imams who have guided generations in their spiritual journey. The mosque has played a pivotal role in preserving Islamic traditions while adapting to contemporary needs, offering various educational programs, Quran classes, and community services.",
+        
+        "The architectural design of the mosque beautifully blends traditional Islamic elements with local craftsmanship, featuring intricate calligraphy, majestic domes, and minarets that reach towards the heavens. The main prayer hall can accommodate over a thousand worshippers, while the courtyard provides additional space for large congregations during special occasions.",
+        
+        "Beyond religious services, the mosque serves as a hub for social welfare activities, including charity distributions, educational scholarships, and community development programs. Our library houses a valuable collection of Islamic literature in multiple languages, making knowledge accessible to all seekers.",
+        
+        "Today, the Grand Jummah Mosque continues to be a center of spiritual enlightenment and community bonding, welcoming people from all walks of life to learn, pray, and grow together in the path of righteousness and peace."
+      ]
+    },
+    tamil: {
+      title: "மசூதியின் வரலாறு",
+      content: [
+        "சைந்தமார்த்து • மாலிகைகாடு ஆகிய பகுதிகளில் அமைந்துள்ள கிராண்ட் ஜும்மா மசூதி, இப்பகுதியில் தலைமுறைகளாக வளர்ந்து வரும் பண்பட்ட இஸ்லாமிய பாரம்பரியத்திற்கும் சமூக ஒற்றுமைக்கும் சான்றாக நிற்கிறது. ஒரு நூற்றாண்டுக்கு மேலாக நிறுவப்பட்ட நமது மசூதி, முஸ்லிம் சமூகத்திற்கு நம்பிக்கை, அறிவு மற்றும் ஒற்றுமைக்கான ஒரு வழிகாட்டியாக விளங்கி வருகிறது.",
+        
+        "ஒரு சிறிய தொழுகை இடமாகத் தொடங்கிய இந்த மசூதி, இன்று ஒரு தொழுகை இடம்மட்டுமல்லாமல் ஒரு கல்வி மற்றும் சமூக மையமாகவும் வளர்ச்சி பெற்றுள்ளது. 1985-ஆம் ஆண்டில் நமது அர்ப்பணிப்புள்ள சமூக உறுப்பினர்களின் கூட்டு முயற்சிகள் மற்றும் நன்கொடைகள் மூலம் தற்போதைய கம்பீரமான கட்டமைப்பு நிறைவடைந்தது.",
+        
+        "தனது வரலாறு முழுவதும், கிராண்ட் ஜும்மா மசூதி கல்வியறிவு மிக்க அறிஞர்கள் மற்றும் இமாம்களால் ஆசீர்வாதம் பெற்றுள்ளது, அவர்கள் தலைமுறைகளை அவர்களின் ஆன்மீக பயணத்தில் வழிநடத்தி வருகின்றனர். இஸ்லாமிய பாரம்பரியங்களைப் பாதுகாக்கும் போது சமகாலத் தேவைகளுக்கு ஏற்ப adapt செய்யும் வகையில் இந்த மசூதி முக்கிய பங்கு வகிக்கிறது, பல்வேறு கல்வி திட்டங்கள், குர்ஆன் வகுப்புகள் மற்றும் சமூக சேவைகளை வழங்கி வருகிறது.",
+        
+        "மசூதியின் கட்டிடக்கலை வடிவமைப்பு பாரம்பரிய இஸ்லாமிய கூறுகளை உள்ளூர் கைவினைத் திறனுடன் அழகாக இணைக்கிறது, இதில் சிக்கலான கல்வெட்டுக்கள், கம்பீரமான குவிமாடங்கள் மற்றும் வானத்தை நோக்கி எழும் மினார்க்கள் அடங்கும். முக்கிய தொழுகை அறை ஆயிரத்திற்கும் மேற்பட்ட வழிபாட்டாளர்களைக் கொள்ளளிக்கும், அதே நேரத்தில் முற்றம் சிறப்பு நிகழ்வுகளின் போது பெரிய கூட்டங்களுக்கு கூடுதல் இடத்தை வழங்குகிறது.",
+        
+        "மத சேவைகளைத் தாண்டி, மசூதி சமூக நலன்புரி நடவடிக்கைகளுக்கான மையமாக செயல்படுகிறது, இதில் தர்ம விநியோகம், கல்வி உதவித்தொகைகள் மற்றும் சமூக மேம்பாட்டுத் திட்டங்கள் அடங்கும். எங்கள் நூலகம் பல மொழிகளில் மதிப்புமிக்க இஸ்லாமிய இலக்கியங்களைக் கொண்டுள்ளது, இது அனைத்து அறிவுத் தேடலாளர்களுக்கும் அறிவை அணுகக்கூடியதாக ஆக்குகிறது.",
+        
+        "இன்று, கிராண்ட் ஜும்மா மசூதி ஆன்மீக அறிவொளி மற்றும் சமூக பிணைப்பின் மையமாகத் தொடர்கிறது, சரியான வழி மற்றும் சமாதானத்தின் பாதையில் ஒன்றாகக் கற்றுக் கொள்ளவும், பிரார்த்தனை செய்யவும், வளரவும் வாழ்க்கையின் எல்லா தரப்பினரையும் வரவேற்கிறது."
+      ]
+    }
+  };
+
+  const currentContent = mosqueHistory[language];
+
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-50 to-emerald-50 text-gray-800">
       {/* Modern Hero Section */}
@@ -72,12 +116,12 @@ export default function Home() {
               </div>
               
               <div className="space-y-4">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
                   <span className="bg-gradient-to-r from-white via-emerald-200 to-teal-300 bg-clip-text text-transparent">
-                    Sainthamaruthu
+                    Grand Jummah Mosque
                   </span>
                   <br />
-                  <span className="text-white text-4xl md:text-5xl">Grand Jummah Mosque</span>
+                  <span className="text-white text-xl md:text-4xl">Sainthamarthu • Maligaikadu</span>
                 </h1>
                 
                 <div className="flex items-center gap-4">
@@ -101,19 +145,130 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
                 </Link>
                 <Link
-                  href="/about"
+                  href="/zakatUpdate"
                   className="border-2 border-white/40 text-white hover:bg-white/10 px-6 py-2 rounded-xl font-semibold text-md transition-all duration-300 text-center flex items-center justify-center gap-2 hover:border-white/60"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  Learn More
+                  Zakat Updates
                 </Link>
               </div>
             </div>
 
-            {/* Right Side - Quick Donation Component */}
-            <QuickDonation />
+            {/* Right Side - History & Knowledge Component */}
+            <div className={`bg-white/10 backdrop-blur-lg rounded-2xl p-4 lg:p-4 border border-white/20 shadow-2xl ${
+              isFullView ? 'fixed inset-4  mt-25 md:mt-15  md:inset-15 z-50' : 'relative'
+            }`}>
+              {/* Header with Language Toggle and Full View Button */}
+              <div className="flex flex-row sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
+                <div className="bg-white/20 rounded-lg p-1 flex">
+                  <button
+                    onClick={() => setLanguage('english')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
+                      language === 'english' 
+                        ? 'bg-white text-emerald-700 shadow-lg' 
+                        : 'text-white hover:bg-white/10'
+                    }`}
+                  >
+                    English
+                  </button>
+                  <button
+                    onClick={() => setLanguage('tamil')}
+                    className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
+                      language === 'tamil' 
+                        ? 'bg-white text-emerald-700 shadow-lg' 
+                        : 'text-white hover:bg-white/10'
+                    }`}
+                  >
+                    தமிழ்
+                  </button>
+                </div>
+
+                {/* Full View Toggle Button */}
+                <button
+                  onClick={() => setIsFullView(!isFullView)}
+                  className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg text-sm transition-all duration-300 border border-white/20"
+                >
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d={isFullView ? 
+                      "M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" :
+                      "M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                    } />
+                  </svg>
+                  {isFullView ? (language === 'english' ? 'Close' : 'மூடு') : (language === 'english' ? 'Full View' : 'முழு காட்சி')}
+                </button>
+              </div>
+
+              {/* Content */}
+              <div className="space-y-3">
+                <div className="text-center">
+                  <h2 className="text-2xl lg:text-2xl font-bold text-white mb-1">
+                    {currentContent.title}
+                  </h2>
+                  <p className="text-emerald-100 text-sm lg:text-base">
+                    Grand Jummah Mosque - Sainthamarthu • Maligaikadu
+                  </p>
+                  <div className="w-16 h-1 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full mx-auto mt-2"></div>
+                </div>
+
+                {/* Single Content Section */}
+                <div className={`bg-white/50 backdrop-blur-sm rounded-xl p-4 border border-white/10 ${
+                  isFullView ? 'h-[calc(100vh-310px)] md:h-[calc(90vh-300px)] overflow-y-auto' : 'max-h-96 overflow-y-auto'
+                }`}>
+                  <div className="space-y-4 pd-4 leading-relaxed">
+                    {currentContent.content.map((paragraph, index) => (
+                      <p key={index} className="text-gray-700 text-sm text-justify">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Historical Timeline Indicator */}
+                {/* <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                  <div className="flex items-center justify-between text-sm text-emerald-200">
+                    <span>{language === 'english' ? 'Established' : 'நிறுவப்பட்டது'}</span>
+                    <span className="text-emerald-300 font-bold">1985</span>
+                    <span>{language === 'english' ? 'Present' : 'தற்போது'}</span>
+                  </div>
+                  <div className="w-full bg-white/20 rounded-full h-2 mt-2">
+                    <div 
+                      className="bg-gradient-to-r from-emerald-400 to-teal-400 h-2 rounded-full transition-all duration-1000"
+                      style={{ width: '100%' }}
+                    ></div>
+                  </div>
+                  <div className="text-xs text-emerald-300 text-center mt-2">
+                    {language === 'english' ? '38+ Years of Service' : '38+ ஆண்டுகள் சேவை'}
+                  </div>
+                </div> */}
+
+                {/* Additional Mosque Info */}
+                {/* <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
+                  <h4 className="font-semibold text-white mb-3 text-center">
+                    {language === 'english' ? 'Key Features' : 'முக்கிய அம்சங்கள்'}
+                  </h4>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                    <li className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
+                      <span>{language === 'english' ? 'Over 100 years history' : '100+ ஆண்டுகள் வரலாறு'}</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
+                      <span>{language === 'english' ? '1000+ capacity' : '1000+ கொள்ளளவு'}</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
+                      <span>{language === 'english' ? 'Quran classes' : 'குர்ஆன் வகுப்புகள்'}</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
+                      <span>{language === 'english' ? 'Community library' : 'சமூக நூலகம்'}</span>
+                    </li>
+                  </ul>
+                </div> */}
+              </div>
+            </div>
           </div>
         </div>
       </section>

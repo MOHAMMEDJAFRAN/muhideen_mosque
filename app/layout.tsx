@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { ReactNode } from "react";
 import LayoutWrapper from "./src/components/LayoutWrapper";
+import DonationAssistant from './src/components/DonationAssistant'
 
 export const metadata = {
   title: "Sainthamaruthu Grand Jummah Mosque",
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body className="bg-beige text-gray-800">
         <LayoutWrapper>{children}</LayoutWrapper>
+        <DonationAssistant/>
       </body>
     </html>
   );

@@ -186,7 +186,7 @@ export default function Navbar() {
       <header className={`sticky top-0 z-50 transition-all duration-300 ${
         isScrolled 
           ? "bg-transparent backdrop-blur-md shadow-lg border-b border-green-200" 
-          : "bg-gradient-to-b from-green-50 to-orange-100 border-b border-green-100"
+          : "bg-gradient-to-b from-green-50 to-blue-100 border-b border-green-100"
       }`}>
         <nav className="container mx-auto px-4 md:px-6">
           <div className="flex items-center justify-between py-3">
@@ -205,7 +205,7 @@ export default function Navbar() {
                   Grand Jummah Mosque
                 </h1>
                 <p className="text-xs text-gold-600 font-medium sm:block">
-                  Sainthamaruthu
+                  Sainthamaruthu • Maligaikadu
                 </p>
               </div>
             </Link>
@@ -265,13 +265,13 @@ export default function Navbar() {
 
             {/* Auth & Donate Buttons */}
             <div className="hidden lg:flex items-center space-x-2 flex-shrink-0">
-              <Link
+              {/* <Link
                 href="/signin"
                 className="flex items-center space-x-1 px-3 py-2 text-green-700 hover:text-green-800 hover:bg-green-50 rounded-full transition-all font-medium text-sm"
               >
                 <User size={16} />
                 <span>Sign In</span>
-              </Link>
+              </Link> */}
               <Link
                 href="/donate"
                 className="bg-gradient-to-r from-green-700 to-green-600 hover:from-green-800 hover:to-green-700 text-white px-4 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 font-semibold text-sm"

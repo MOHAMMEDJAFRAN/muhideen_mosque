@@ -44,8 +44,9 @@ export default function Footer() {
       
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          <div className="space-y-4">
-            <h3 className="font-bold text-xl mb-4 bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">Grand Jummah Mosque</h3>
+          <div className="space-y-1">
+            <h3 className="font-bold text-xl  bg-gradient-to-r from-white to-emerald-200 bg-clip-text text-transparent">Grand Jummah Mosque</h3>
+            <p className="bg-gradient-to-r bg-clip-text mb-4 from-white to-emerald-200 text-transparent font-light text-sm">Sainthamaruthu • Maligaikadu</p>
             <p className="text-emerald-100 leading-relaxed text-sm">
               Serving the community with faith, knowledge, and compassion since 1985. 
               A beacon of spiritual guidance and community service.
@@ -148,8 +149,8 @@ export default function Footer() {
         
         <div className="border-t border-white/20 pt-8 text-center">
           <p className="text-emerald-200 text-sm">
-            © {new Date().getFullYear()} Sainthamaruhu Grand Jummah Mosque. All rights reserved. | 
-            <span className="text-emerald-300"> Built with faith and community spirit</span>
+            © {new Date().getFullYear()} Grand Jummah Mosque Sainthamaruthu • Maligaikadu. All rights reserved. | 
+            <span className="text-emerald-300"> Built By Softxpertz Pvt Ltd.</span>
           </p>
         </div>
       </div>
